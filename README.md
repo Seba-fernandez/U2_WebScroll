@@ -22,6 +22,13 @@ python3 -m http.server 8000
 
 Abrir http://localhost:8000. No abrir el archivo directamente con `file://`.
 
-## GitHub Pages
+## Deploy con Vercel
 
-El workflow `.github/workflows/deploy.yml` publica el sitio al hacer push a `main`. En Settings → Pages, elegir **GitHub Actions** como fuente de publicación. Para Pages gratuito, el repositorio debe ser público.
+El proyecto es estático y no requiere build ni dependencias. En Vercel, importar este repositorio y configurar:
+
+- Framework Preset: **Other**.
+- Build Command: dejar vacío.
+- Output Directory: `.` (raíz del repositorio).
+- Install Command: dejar vacío.
+
+Asegurarse de que los recursos estén versionados en `assets/`: `u2-surprise.mp4`, `poster.jpg` y `ticket-reference.png`. Sin el video y el póster la experiencia principal no funciona correctamente.
