@@ -1,0 +1,42 @@
+name: Restore complete U2 project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Extract the uploaded project archive
+        run: |
+          test -f U2_WebScroll-professional-descarga.zip
+          unzip -q U2_WebScroll-professional-descarga.zip -d /tmp/u2-project
+          test -f /tmp/u2-project/u2-professional/public/index.html
+          cp -a /tmp/u2-project/u2-professional/. .
+          rm -rf U2_WebScroll-professional-descarga.zip /tmp/u2-project
+
+      - name: Validate project
+        run: |
+          node --version
+          npm run check
+
+      - name: Commit complete project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore complete U2 cinematic microsite"
+            git push origin HEAD:main
+          else
+            echo "No changes to commit."
+          fi
