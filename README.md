@@ -1,34 +1,60 @@
-# U2 Buenos Aires 2027 — Cinematic scroll experience
+# U2 · Una sorpresa — cinematic scroll experience
 
-Landing page estática responsive. El scroll controla el tiempo del video original de 10 segundos (1280×720, 24 fps): apertura de nubes, descenso hacia Buenos Aires, fuegos artificiales y aparición de los tickets.
+Micrositio estático responsive para una sorpresa privada. El scroll controla el tiempo de una secuencia de video de 10 segundos (H.264, 1280×720, 24fps); al terminar, la página revela los datos del evento en HTML accesible.
 
-## Técnica visual
+## Estructura
 
-Para conservar el aspecto exacto de la secuencia, el proyecto utiliza el video original como una única composición sincronizada con el scroll. Separar el cielo, las nubes, el estadio y los fuegos artificiales en PNG independientes generaría diferencias de iluminación, bordes y parallax artificial. La reproducción por tiempo del video conserva la continuidad visual y permite que el navegador decodifique H.264 por hardware cuando está disponible.
-
-El script limita los cambios de tiempo a 24 actualizaciones por segundo y agrupa los eventos de scroll con requestAnimationFrame. El texto final permanece en HTML real y accesible.
-
-## Recursos requeridos
-
-- `assets/u2-surprise.mp4` — video original.
-- `assets/poster.jpg` — portada y fondo de carga.
-- `assets/ticket-reference.png` — referencia de arte.
-
-## Ejecutar localmente
-
-```bash
-python3 -m http.server 8000
+```text
+public/
+  index.html
+  favicon.svg
+  css/styles.css
+  js/main.js
+  assets/
+    poster.jpg
+    u2-surprise.mp4
+    ticket-reference.png
+.agents/skills/
+  ux-ui-quality/SKILL.md
+  scroll-experience/SKILL.md
+  vercel-static-deploy/SKILL.md
+AGENTS.md
+vercel.json
+package.json
+scripts/check-site.mjs
+docs/QA.md
 ```
 
-Abrir http://localhost:8000. No abrir el archivo directamente con `file://`.
+## Desarrollo y validación
 
-## Deploy con Vercel
+No hay framework ni dependencias de terceros. Para servir localmente:
 
-El proyecto es estático y no requiere build ni dependencias. En Vercel, importar este repositorio y configurar:
+```bash
+python3 -m http.server 8000 --directory public
+```
+
+Antes de publicar:
+
+```bash
+npm run check
+```
+
+## Deploy automático en Vercel
+
+Con el repositorio conectado a Vercel, cada push a `main` genera un deploy de producción y los pull requests generan previews. Configuración del proyecto:
 
 - Framework Preset: **Other**.
-- Build Command: dejar vacío.
-- Output Directory: `.` (raíz del repositorio).
-- Install Command: dejar vacío.
+- Root Directory: `.`.
+- Build Command: `npm run check`.
+- Output Directory: `public`.
+- Install Command: vacío.
 
-Asegurarse de que los recursos estén versionados en `assets/`: `u2-surprise.mp4`, `poster.jpg` y `ticket-reference.png`. Sin el video y el póster la experiencia principal no funciona correctamente.
+Vercel es el único proveedor de deploy. GitHub aloja el código y las fuentes. No se usa GitHub Pages.
+
+## Recursos multimedia
+
+Los tres recursos originales están incluidos en `public/assets/`. El video es la composición única sincronizada con scroll; no se separó artificialmente en capas porque eso alteraría la continuidad de iluminación y perspectiva.
+
+## Criterio de calidad
+
+Consultar `AGENTS.md`, los playbooks de `.agents/skills/` y `docs/QA.md` antes de modificar o publicar. No declarar el deploy terminado hasta comprobar el sitio publicado y las respuestas HTTP de los recursos multimedia.

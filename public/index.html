@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Una sorpresa especial: U2 en Buenos Aires. 23 de marzo de 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Una sorpresa te espera — U2 Buenos Aires 2027">
+  <meta property="og:description" content="Hay noches que no se olvidan. Una experiencia especial.">
+  <meta property="og:image" content="/assets/poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Una sorpresa te espera — U2 Buenos Aires 2027</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" as="image" href="/assets/poster.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="story" id="inicio" aria-label="Experiencia cinematográfica U2">
+      <div class="stage">
+        <div class="ambient" aria-hidden="true"></div>
+        <div class="stage-vignette" aria-hidden="true"></div>
+        <video class="film" id="film" muted playsinline preload="auto" poster="/assets/poster.jpg" disablepictureinpicture aria-label="Secuencia cinematográfica de la sorpresa U2">
+          <source src="/assets/u2-surprise.mp4" type="video/mp4">
+        </video>
+        <div class="top-mark" id="topMark" aria-hidden="true"><span class="top-mark-line"></span><span>UNA EXPERIENCIA ESPECIAL</span></div>
+        <div class="scroll-hint" id="scrollHint"><span class="hint-line"></span><span>DESLIZÁ PARA DESCUBRIR</span><span class="hint-chevron" aria-hidden="true">↓</span></div>
+        <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="loading" id="loading" role="status" aria-live="polite"><span class="loading-mark" aria-hidden="true"></span><span>PREPARANDO LA SORPRESA</span></div>
+        <p class="video-error" id="videoError" role="status" hidden>No se pudo cargar la secuencia. La sorpresa sigue disponible debajo.</p>
+      </div>
+    </section>
+
+    <section class="reveal" id="reveal" aria-labelledby="revealTitle">
+      <div class="reveal-inner">
+        <p class="eyebrow">23 · 03 · 2027 <span>/</span> BUENOS AIRES</p>
+        <h1 id="revealTitle">Hay noches<br><em>que no se olvidan.</em></h1>
+        <div class="red-rule" aria-hidden="true"></div>
+        <p class="artist">U2 <span>EN VIVO</span></p>
+        <div class="event-details">
+          <div class="detail"><span class="detail-label">FECHA</span><strong>23 de marzo de 2027</strong></div>
+          <div class="detail"><span class="detail-label">LUGAR</span><strong>Estadio River Plate</strong></div>
+          <div class="detail"><span class="detail-label">UBICACIÓN</span><strong>Platea Belgrano Alta</strong></div>
+        </div>
+        <p class="two-tickets">2 ENTRADAS</p>
+        <p class="closing">Preparáte para vivirlo.</p>
+        <button class="replay" id="replay" type="button"><span aria-hidden="true">↻</span> VOLVER A VIVIR LA SORPRESA</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
