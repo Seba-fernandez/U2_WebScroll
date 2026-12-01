@@ -1,18 +1,18 @@
-# U2 Buenos Aires 2027 — Cinematic scroll landing
+# U2 Buenos Aires 2027 — Cinematic scroll experience
 
-Landing page estática y responsive. El scroll vertical controla el tiempo del video original: apertura de nubes, descenso hacia Buenos Aires, fuegos artificiales y caída de los tickets.
+Landing page estática responsive. El scroll controla el tiempo del video original de 10 segundos (1280×720, 24 fps): apertura de nubes, descenso hacia Buenos Aires, fuegos artificiales y aparición de los tickets.
 
-## Publicación
+## Técnica visual
 
-El sitio está preparado para GitHub Pages mediante GitHub Actions. En el repositorio, entrá a **Settings → Pages** y seleccioná **GitHub Actions** como Build and deployment source.
+Para conservar el aspecto exacto de la secuencia, el proyecto utiliza el video original como una única composición sincronizada con el scroll. Separar el cielo, las nubes, el estadio y los fuegos artificiales en PNG independientes generaría diferencias de iluminación, bordes y parallax artificial. La reproducción por tiempo del video conserva la continuidad visual y permite que el navegador decodifique H.264 por hardware cuando está disponible.
 
-## Recurso de video pendiente
+El script limita los cambios de tiempo a 24 actualizaciones por segundo y agrupa los eventos de scroll con requestAnimationFrame. El texto final permanece en HTML real y accesible.
 
-Por el momento están cargados el código y la configuración de despliegue. Para que la experiencia cinematográfica funcione completa, falta subir el archivo original:
-- Ruta requerida: `assets/u2-surprise.mp4`
-- Video: 10 segundos, 1280×720.
+## Recursos requeridos
 
-También se espera `assets/poster.jpg` como imagen de portada. Sin el MP4, el scroll no puede controlar la secuencia de video.
+- `assets/u2-surprise.mp4` — video original.
+- `assets/poster.jpg` — portada y fondo de carga.
+- `assets/ticket-reference.png` — referencia de arte.
 
 ## Ejecutar localmente
 
@@ -20,4 +20,8 @@ También se espera `assets/poster.jpg` como imagen de portada. Sin el MP4, el sc
 python3 -m http.server 8000
 ```
 
-Abrir http://localhost:8000. No abrir `index.html` directamente como `file://`.
+Abrir http://localhost:8000. No abrir el archivo directamente con `file://`.
+
+## GitHub Pages
+
+El workflow `.github/workflows/deploy.yml` publica el sitio al hacer push a `main`. En Settings → Pages, elegir **GitHub Actions** como fuente de publicación. Para Pages gratuito, el repositorio debe ser público.
